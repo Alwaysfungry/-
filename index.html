@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浮于 - 个人作品集</title>
+    <style>
+        :root {
+            --bg-color: #f2f2f2; 
+            --text-color: #333;
+            --artwork-border: 2mm; 
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: "Songti SC", "SimSun", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        #noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+            opacity: 0.12; pointer-events: none; z-index: 999;
+        }
+
+        #exhibition-container { width: 100vw; height: 100vh; position: relative; }
+
+        .artwork-section {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 1.5s ease-in-out;
+            background: var(--bg-color);
+        }
+
+        .artwork-section.active { opacity: 1; visibility: visible; }
+
+        .artwork-wrapper {
+            position: relative; display: inline-block; line-height: 0;
+            border: var(--artwork-border) solid #ffffff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: transform 12s linear;
+        }
+
+        .active .artwork-wrapper { transform: scale(1.02); }
+
+        .artwork-wrapper img {
+            max-width: 80vw; max-height: 60vh;
+            display: block; object-fit: contain;
+        }
+
+        .artwork-caption {
+            margin-top: 3rem; text-align: center; max-width: 700px; padding: 0 30px;
+            opacity: 0; transform: translateY(15px);
+            transition: all 1.2s ease 0.5s;
+        }
+
+        .active .artwork-caption { opacity: 1; transform: translateY(0); }
+
+        h2 { font-weight: normal; font-size: 1.6rem; letter-spacing: 0.5em; margin-bottom: 0.8rem; color: #222; }
+        p { font-size: 0.95rem; line-height: 2; color: #666; letter-spacing: 0.1em; }
+        .nav-hint { margin-top: 2rem; font-size: 0.7rem; color: #aaa; letter-spacing: 0.3em; text-transform: uppercase; }
+
+        .cover-title { font-size: 3.5rem; font-weight: 200; letter-spacing: 1.5rem; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="noise-overlay"></div>
+
+    <div id="exhibition-container">
+        
+        <section class="artwork-section active" onclick="nextArtwork()">
+            <h1 class="cover-title">浮于</h1>
+            <p style="letter-spacing: 0.4rem; font-size: 0.8rem; opacity: 0.6;">静默的叙事 · 个人作品展</p>
+            <div class="nav-hint">CLICK TO ENTER</div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="1.webp"></div>
+            <div class="artwork-caption">
+                <h2>表里</h2>
+                <p>在静谧的色块之下，涌动着未曾言说的情绪。<br>世界展现出的冷峻，往往包裹着一颗极其柔软的内核。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="2.webp"></div>
+            <div class="artwork-caption">
+                <h2>冬日阳光</h2>
+                <p>当繁华褪去，画面只剩下最原始的呼吸。<br>那一抹不易察觉的暖色，是时间在纯白中留下的深情注脚。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="3.webp"></div>
+            <div class="artwork-caption">
+                <h2>猫与公园</h2>
+                <p>不需要人类的打扰，<br>它在巨大的绿意里，拥有整个下午的国王宝座。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="4.webp"></div>
+            <div class="artwork-caption">
+                <h2>猫与人类</h2>
+                <p>不需要语言的契约。<br>掌心的温度，就是我们之间全部的秘密。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="5.webp"></div>
+            <div class="artwork-caption">
+                <h2>孤独</h2>
+                <p>在无边无际的空旷里，每一个微小的存在都显得无比清晰。<br>孤独并非匮乏，而是一种在巨大的静谧中，重新审视自我的力量。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="6.webp"></div>
+            <div class="artwork-caption">
+                <h2>独处</h2>
+                <p>关上门，打开灯。<br>孤独是冷的，但独处是暖的。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="7.webp"></div>
+            <div class="artwork-caption">
+                <h2>降温</h2>
+                <p>昨天还是秋天的红，今天已是冬天的白。<br>变化来得悄无声息，我们只能裹紧大衣。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="8.webp"></div>
+            <div class="artwork-caption">
+                <h2>欺骗</h2>
+                <p>看起来圆满无缺，<br>只有倒影知道，那里缺了一块。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="9.webp"></div>
+            <div class="artwork-caption">
+                <h2>善意</h2>
+                <p>在暗色调的包裹中，总有一处光源被温柔地守护着。<br>善意无需宏大，只要这一点温度，便足以照亮漫长的夜。</p>
+            </div>
+        </section>
+
+        <section class="artwork-section" onclick="nextArtwork()">
+            <div class="artwork-wrapper"><img src="10.webp"></div>
+            <div class="artwork-caption">
+                <h2>希望</h2>
+                <p>只要还有一抹绿意破土而出，<br>长夜就终将结束。</p>
+                <div class="nav-hint">BACK TO START</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const sections = document.querySelectorAll('.artwork-section');
+        function nextArtwork() {
+            sections[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % sections.length;
+            setTimeout(() => { sections[currentIndex].classList.add('active'); }, 100);
+        }
+    </script>
+</body>
+</html>
